@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russia Quiz - ЕГЭ Preparation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: 
+                linear-gradient(135deg, rgba(26,26,46,0.9) 0%, rgba(22,33,62,0.85) 30%, rgba(15,52,96,0.9) 70%, rgba(26,26,46,0.9) 100%),
+                url("image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3Cpattern id='p' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='20' cy='20' r='2' fill='%23c41e3a' opacity='0.1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23p)'/%3E%3Cpath d='M0 100 Q50 50 100 100 T200 100' stroke='%23ffd700' stroke-width='1' fill='none' opacity='0.15'/%3E%3Cpath d='M0 150 Q50 100 100 150 T200 150' stroke='%230039a6' stroke-width='1' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+            background-size: cover, 200px 200px;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(255,215,0,0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 70%, rgba(196,30,58,0.08) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .russian-ornament {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: repeating-linear-gradient(90deg, 
+                #c41e3a 0px, #c41e3a 24px, 
+                #ffffff 24px, #ffffff 48px, 
+                #0039a6 48px, #0039a6 72px,
+                #ffffff 72px, #ffffff 96px,
+                #c41e3a 96px, #c41e3a 120px);
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .russian-ornament.bottom {
+            top: auto;
+            bottom: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+            position: relative;
+            z-index: 10;
+            border: 4px solid #c41e3a;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-40px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 50%, #c41e3a 100%);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                radial-gradient(circle at 30% 70%, rgba(255,215,0,0.15) 2px, transparent 3px),
+                radial-gradient(circle at 70% 30%, rgba(255,255,255,0.1) 2px, transparent 3px);
+            background-size: 35px 35px;
+            opacity: 0.4;
+            animation: patternMove 30s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(35px, 35px) rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-top: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-container {
+            padding: 14px 20px 12px;
+            background: linear-gradient(180deg, #f5f5f5, #e8e8e8);
+            border-bottom: 2px solid #d0d0d0;
+        }
+
+        .progress-bar {
+            background: #c0c0c0;
+            height: 14px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #ffd700 0%, #c41e3a 50%, #0039a6 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 700;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .content {
+            padding: 28px 22px;
+            background: #ffffff;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Level Selection */
+        .level-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 10px;
+        }
+
+        .level-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 18px;
+            padding: 30px 25px;
+            text-align: center;
+            border: 3px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .level-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .level-card.easy { border-color: #4caf50; }
+        .level-card.easy:hover { border-color: #2e7d32; background: linear-gradient(135deg, #e8f5e9, #ffffff); }
+
+        .level-card.medium { border-color: #ff9800; }
+        .level-card.medium:hover { border-color: #f57c00; background: linear-gradient(135deg, #fff3e0, #ffffff); }
+
+        .level-card.hard { border-color: #c41e3a; }
+        .level-card.hard:hover { border-color: #8b0000; background: linear-gradient(135deg, #ffebee, #ffffff); }
+
+        .level-icon {
+            font-size: 3.5em;
+            margin-bottom: 12px;
+        }
+
+        .level-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .level-desc {
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .level-stars {
+            margin-top: 12px;
+            font-size: 1.3em;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: linear-gradient(135deg, #fafafa, #f0f0f0);
+            border-radius: 18px;
+            padding: 28px 22px;
+            margin-bottom: 18px;
+            border: 3px solid #c41e3a;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .level-badge.easy { background: #4caf50; color: white; }
+        .level-badge.medium { background: #ff9800; color: white; }
+        .level-badge.hard { background: #c41e3a; color: white; }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0039a6, #1a4d8f);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 12px;
+            margin-left: 10px;
+            font-weight: 700;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #0039a6, #1a4d8f);
+            color: white;
+            padding: 7px 20px;
+            border-radius: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .question-image-container {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid #ffd700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            background: #ffffff;
+            display: none;
+        }
+
+        .question-image-container.visible {
+            display: block;
+        }
+
+        .question-image {
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .question-text {
+            font-size: 1.35em;
+            color: #000000;
+            margin-bottom: 22px;
+            line-height: 1.5;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px 15px;
+            background: #ffffff;
+            border-radius: 14px;
+            border-left: 5px solid #c41e3a;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 3px solid #cccccc;
+            padding: 18px 22px;
+            border-radius: 14px;
+            color: #000000;
+            font-size: 1.08em;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .option-btn:hover {
+            border-color: #c41e3a;
+            background: #fff5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(196,30,58,0.25);
+        }
+
+        .option-btn:active {
+            transform: translateY(0);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #0039a6, #1a4d8f);
+            color: white;
+            border-color: #ffd700;
+            box-shadow: 0 5px 18px rgba(0,57,166,0.4);
+        }
+
+        /* Clear feedback styling */
+        .option-btn.correct {
+            background: linear-gradient(135deg, #2e7d32, #4caf50) !important;
+            color: white !important;
+            border-color: #1b5e20 !important;
+            box-shadow: 0 4px 15px rgba(46,125,50,0.4) !important;
+        }
+
+        .option-btn.correct::after {
+            content: '✓ CORRECT';
+            position: absolute;
+            right: 20px;
+            font-weight: 800;
+            font-size: 0.9em;
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, #c62828, #ef5350) !important;
+            color: white !important;
+            border-color: #b71c1c !important;
+            box-shadow: 0 4px 15px rgba(198,40,40,0.4) !important;
+        }
+
+        .option-btn.incorrect::after {
+            content: '✗ WRONG';
+            position: absolute;
+            right: 20px;
+            font-weight: 800;
+            font-size: 0.9em;
+        }
+
+        .feedback-message {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #2e7d32;
+            text-align: center;
+            animation: slideDown 0.3s ease;
+        }
+
+        .feedback-message.incorrect {
+            background: #ffebee;
+            border-color: #c62828;
+            color: #c62828;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .navigation {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 25px rgba(0,0,0,0.35);
+        }
+
+        .nav-btn:disabled {
+            background: #b8b8b8 !important;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #0039a6, #1a4d8f);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #c41e3a, #8b0000);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #000000;
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+        }
+
+        /* Start & Result Screens */
+        .start-screen, .result-screen {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .start-screen h2 {
+            color: #000000;
+            font-size: 2em;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .start-screen p {
+            color: #333;
+            font-size: 1.15em;
+            margin-bottom: 28px;
+            line-height: 1.65;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Russian Flag on Start Screen */
+        .russian-flag {
+            width: 200px;
+            height: 133px;
+            margin: 20px auto 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 3px solid #c41e3a;
+        }
+
+        .russian-flag .stripe {
+            height: 33.33%;
+            width: 100%;
+        }
+
+        .russian-flag .white { background: #ffffff; }
+        .russian-flag .blue { background: #0039a6; }
+        .russian-flag .red { background: #c41e3a; }
+
+        .result-card {
+            background: linear-gradient(135deg, #f5f5f5, #ffffff);
+            border-radius: 20px;
+            padding: 35px 28px;
+            border: 3px solid #0039a6;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .score-display {
+            font-size: 4.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c41e3a, #ffd700, #0039a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 18px 0;
+            line-height: 1;
+        }
+
+        .feedback-text {
+            font-size: 1.3em;
+            color: #000000;
+            margin-bottom: 28px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: #ffffff;
+            padding: 18px 15px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 800;
+            color: #c41e3a;
+        }
+
+        .stat-value.green {
+            color: #4caf50;
+        }
+
+        .stat-value.red {
+            color: #c62828;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .review-section {
+            margin-top: 25px;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .review-section h3 {
+            color: #000;
+            margin-bottom: 18px;
+            font-size: 1.4em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c41e3a;
+            font-weight: 700;
+        }
+
+        .review-item {
+            background: #ffffff;
+            border-left: 5px solid #0039a6;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .review-item.correct {
+            border-left-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .review-item.incorrect {
+            border-left-color: #c62828;
+            background: #ffebee;
+        }
+
+        .review-question {
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 8px;
+            font-size: 1em;
+            line-height: 1.45;
+        }
+
+        .review-answer {
+            color: #333;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .review-answer strong {
+            color: #c41e3a;
+        }
+
+        .review-answer .correct-answer {
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Celebration */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Decorative elements */
+        .matryoshka {
+            position: fixed;
+            font-size: 7em;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .matryoshka.tl { top: 100px; left: 30px; transform: rotate(-15deg); }
+        .matryoshka.tr { top: 100px; right: 30px; transform: rotate(15deg); }
+        .matryoshka.bl { bottom: 80px; left: 30px; transform: rotate(-10deg); }
+        .matryoshka.br { bottom: 80px; right: 30px; transform: rotate(10deg); }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .header h1 { font-size: 1.8em; }
+            .content { padding: 20px 15px; }
+            .question-card { padding: 22px 15px; }
+            .question-text { font-size: 1.15em; min-height: auto; }
+            .question-image { max-height: 200px; }
+            .option-btn { font-size: 1em; padding: 16px 18px; }
+            .navigation { flex-direction: column; }
+            .nav-btn { width: 100%; }
+            .level-selection { grid-template-columns: 1fr; }
+            .score-display { font-size: 3.5em; }
+            .matryoshka { font-size: 4em; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .russian-flag { width: 150px; height: 100px; }
+        }
+
+        button {
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+
+        /* Scrollbar styling */
+        .review-section::-webkit-scrollbar {
+            width: 8px;
+        }
+        .review-section::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        .review-section::-webkit-scrollbar-thumb {
+            background: #c41e3a;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="russian-ornament"></div>
+<div class="russian-ornament bottom"></div>
+<div class="matryoshka tl">🪆</div>
+<div class="matryoshka tr">🪆</div>
+<div class="matryoshka bl">🪆</div>
+<div class="matryoshka br">🪆</div>
+
+<div class="container">
+    <div class="header">
+        <h1>🇷🇺 Russia Quiz</h1>
+        <div class="subtitle">Test Your Knowledge • 3 Difficulty Levels</div>
+    </div>
+    
+    <div class="progress-container" id="progressContainer" style="display:none;">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Question 1 of 50</div>
+    </div>
+
+    <div class="content">
+        <!-- Start Screen with Level Selection -->
+        <div class="screen active" id="startScreen">
+            <div class="start-screen">
+                <!-- Russian Flag -->
+                <div class="russian-flag">
+                    <div class="stripe white"></div>
+                    <div class="stripe blue"></div>
+                    <div class="stripe red"></div>
+                </div>
+                
+                <h2>Discover Russia!</h2>
+                <p>Choose your difficulty level and test your knowledge of Russian culture, history, geography, literature, art, music, sports, science, and traditions.</p>
+                
+                <div class="level-selection">
+                    <div class="level-card easy" onclick="selectLevel('easy')">
+                        <div class="level-icon">🌟</div>
+                        <div class="level-title">Easy</div>
+                        <div class="level-desc">Basic facts about Russia. Perfect for beginners!</div>
+                        <div class="level-stars">⭐</div>
+                    </div>
+                    
+                    <div class="level-card medium" onclick="selectLevel('medium')">
+                        <div class="level-icon">🔥</div>
+                        <div class="level-title">Medium</div>
+                        <div class="level-desc">Intermediate knowledge required. Challenge yourself!</div>
+                        <div class="level-stars">⭐⭐</div>
+                    </div>
+                    
+                    <div class="level-card hard" onclick="selectLevel('hard')">
+                        <div class="level-icon">💎</div>
+                        <div class="level-title">Hard</div>
+                        <div class="level-desc">Expert level. Only for true Russia enthusiasts!</div>
+                        <div class="level-stars">⭐⭐⭐</div>
+                    </div>
+                </div>
+                
+                <p style="color: #666; font-size: 0.95em; margin-top: 28px;">
+                    ⌨️ Use arrow keys or numbers 1-4 to answer • 50 questions per level
+                </p>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen" id="quizScreen">
+            <div class="question-card">
+                <span class="level-badge" id="levelBadge">Easy</span>
+                <span class="category-badge" id="categoryBadge">Category</span>
+                <div class="question-number" id="questionNumber">Question 1/50</div>
+                <div class="question-image-container" id="imageContainer">
+                    <img class="question-image" id="questionImage" src="" alt="Question illustration">
+                </div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="feedback-message hidden" id="feedbackMessage"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn btn-blue" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+                <button class="nav-btn btn-red" id="nextBtn" onclick="nextQuestion()">Next →</button>
+                <button class="nav-btn btn-gold" onclick="goHome()">🏠 Home</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="screen" id="resultScreen">
+            <div class="result-screen">
+                <div class="result-card">
+                    <div style="font-size: 4.5em; margin-bottom: 12px;">🏆</div>
+                    <h2 style="color: #000; margin-bottom: 10px; font-weight: 700;">Quiz Completed!</h2>
+                    <div class="score-display" id="finalScore">0/50</div>
+                    <div class="feedback-text" id="feedbackText"></div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value green" id="correctCount">0</div>
+                            <div class="stat-label">✅ Correct</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value red" id="incorrectCount">0</div>
+                            <div class="stat-label">❌ Incorrect</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="percentage">0%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                    </div>
+                    
+                    <div id="reviewSection" class="review-section"></div>
+                    
+                    <div class="navigation" style="margin-top: 28px;">
+                        <button class="nav-btn btn-green" onclick="restartQuiz()" style="flex:1; min-width:140px;">🔄 Try Again</button>
+                        <button class="nav-btn btn-gold" onclick="goHome()" style="flex:1; min-width:140px;">🏠 Home</button>
+                        <button class="nav-btn btn-blue" onclick="changeLevel()" style="flex:1; min-width:140px;">📊 Change Level</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="celebration" id="celebration"></div>
+
+<script>
+// Quiz Data - 150 Questions (50 per difficulty level)
+const quizData = {
+    easy: [
+        { category: "Geography", question: "What is the capital of Russia?", options: ["St. Petersburg", "Moscow", "Kazan", "Novosibirsk"], correct: 1 },
+        { category: "Geography", question: "Which ocean is to the east of Russia?", options: ["Atlantic", "Indian", "Pacific", "Arctic"], correct: 2 },
+        { category: "Landmarks", question: "What is the famous square in Moscow called?", options: ["Palace Square", "Red Square", "Theatre Square", "Revolution Square"], correct: 1 },
+        { category: "Landmarks", question: "Which building is the residence of the Russian President?", options: ["Hermitage", "Kremlin", "Bolshoi Theatre", "State Duma"], correct: 1 },
+        { category: "Food", question: "What is the Russian word for bread?", options: ["Moloko", "Khleb", "Voda", "Myaso"], correct: 1 },
+        { category: "Food", question: "What are blini?", options: ["Meat pies", "Thin pancakes", "Dumplings", "Soup"], correct: 1 },
+        { category: "Culture", question: "What is the traditional Russian winter holiday?", options: ["Christmas", "New Year", "Easter", "Maslenitsa"], correct: 1 },
+        { category: "Culture", question: "Who brings gifts to Russian children on New Year?", options: ["Santa Claus", "Ded Moroz", "Father Christmas", "Babbo Natale"], correct: 1 },
+        { category: "Geography", question: "Which is the largest city in Russia?", options: ["St. Petersburg", "Moscow", "Novosibirsk", "Yekaterinburg"], correct: 1 },
+        { category: "Geography", question: "What is the longest river in Europe?", options: ["Danube", "Rhine", "Volga", "Dnieper"], correct: 2 },
+        { category: "Nature", question: "What is the deepest lake in the world?", options: ["Lake Victoria", "Lake Baikal", "Caspian Sea", "Lake Superior"], correct: 1 },
+        { category: "Nature", question: "Which animal is a symbol of Russia?", options: ["Wolf", "Bear", "Eagle", "Lion"], correct: 1 },
+        { category: "Literature", question: "Who wrote fairy tales popular in Russia?", options: ["Pushkin", "Tolstoy", "Dostoevsky", "Chekhov"], correct: 0 },
+        { category: "Music", question: "What is the Russian national anthem called?", options: ["God Save the Tsar", "State Anthem of Russia", "The Internationale", "Patriotic Song"], correct: 1 },
+        { category: "Sports", question: "Which sport is very popular in Russia?", options: ["Baseball", "Ice Hockey", "Cricket", "American Football"], correct: 1 },
+        { category: "Sports", question: "What is the Russian national winter sport?", options: ["Skiing", "Figure Skating", "Bandy", "All of the above"], correct: 3 },
+        { category: "History", question: "Who was the first Tsar of Russia?", options: ["Peter I", "Ivan IV", "Alexander I", "Nicholas II"], correct: 1 },
+        { category: "History", question: "In which year did the Soviet Union collapse?", options: ["1989", "1990", "1991", "1992"], correct: 2 },
+        { category: "Science", question: "Who created the periodic table?", options: ["Pavlov", "Mendeleev", "Lomonosov", "Korolev"], correct: 1 },
+        { category: "Science", question: "Who was the first person in space?", options: ["Gagarin", "Titov", "Leonov", "Tereshkova"], correct: 0 },
+        { category: "Art", question: "What is the Hermitage?", options: ["Theatre", "Museum", "Palace", "Church"], correct: 1 },
+        { category: "Art", question: "What are Matryoshka dolls?", options: ["Wooden nesting dolls", "Porcelain figures", "Cloth puppets", "Metal figurines"], correct: 0 },
+        { category: "Geography", question: "How many continents does Russia span?", options: ["One", "Two", "Three", "Four"], correct: 1 },
+        { category: "Geography", question: "Which sea is the largest in Russia?", options: ["Black Sea", "Baltic Sea", "Caspian Sea", "White Sea"], correct: 2 },
+        { category: "Food", question: "What is borscht made from?", options: ["Cabbage", "Beetroot", "Potato", "Carrot"], correct: 1 },
+        { category: "Food", question: "What is pelmeni?", options: ["Soup", "Meat dumplings", "Salad", "Dessert"], correct: 1 },
+        { category: "Culture", question: "What is balalaika?", options: ["A dance", "A musical instrument", "A food", "A holiday"], correct: 1 },
+        { category: "Culture", question: "What do Russians drink kvass?", options: ["Hot tea", "Fermented bread drink", "Vodka", "Wine"], correct: 1 },
+        { category: "Literature", question: "Who wrote 'The Tale of Tsar Saltan'?", options: ["Lermontov", "Pushkin", "Nekrasov", "Tyutchev"], correct: 1 },
+        { category: "Literature", question: "What is the most famous Russian novel?", options: ["War and Peace", "Anna Karenina", "Crime and Punishment", "All of the above"], correct: 3 },
+        { category: "Music", question: "Who composed 'Swan Lake'?", options: ["Rachmaninoff", "Tchaikovsky", "Stravinsky", "Prokofiev"], correct: 1 },
+        { category: "Music", question: "What is the Bolshoi Theatre famous for?", options: ["Opera and Ballet", "Drama", "Concerts", "Circus"], correct: 0 },
+        { category: "Sports", question: "Which Russian tennis player won multiple Grand Slams?", options: ["Maria Sharapova", "Anna Kournikova", "Both", "Neither"], correct: 2 },
+        { category: "Sports", question: "Where were the 2014 Winter Olympics held?", options: ["Moscow", "St. Petersburg", "Sochi", "Kazan"], correct: 2 },
+        { category: "History", question: "Who founded St. Petersburg?", options: ["Ivan the Terrible", "Peter the Great", "Catherine the Great", "Alexander I"], correct: 1 },
+        { category: "History", question: "What was the Soviet Union?", options: ["A country", "A union of republics", "An empire", "A federation"], correct: 1 },
+        { category: "Science", question: "What does Sputnik mean?", options: ["Star", "Fellow traveler", "Rocket", "Satellite"], correct: 1 },
+        { category: "Science", question: "Who is known for dog conditioning experiments?", options: ["Mendeleev", "Pavlov", "Mechnikov", "Sechenov"], correct: 1 },
+        { category: "Art", question: "Who painted 'Morning in a Pine Forest'?", options: ["Repin", "Shishkin", "Levitan", "Aivazovsky"], correct: 1 },
+        { category: "Art", question: "What is Gzhel?", options: ["Blue and white pottery", "A dance", "A song", "A food"], correct: 0 },
+        { category: "Geography", question: "Which mountain range separates Europe and Asia?", options: ["Caucasus", "Urals", "Altai", "Sayan"], correct: 1 },
+        { category: "Geography", question: "What is the climate of most of Russia?", options: ["Tropical", "Continental", "Mediterranean", "Desert"], correct: 1 },
+        { category: "Food", question: "What is shchi?", options: ["Fish soup", "Cabbage soup", "Meat soup", "Mushroom soup"], correct: 1 },
+        { category: "Food", question: "What is smetana?", options: ["Butter", "Sour cream", "Cheese", "Milk"], correct: 1 },
+        { category: "Culture", question: "When is Russia Day celebrated?", options: ["May 9", "June 12", "November 7", "January 1"], correct: 1 },
+        { category: "Culture", question: "What is Victory Day in Russia?", options: ["May 9", "June 12", "August 1", "September 1"], correct: 0 },
+        { category: "Literature", question: "Who is the greatest Russian poet?", options: ["Pushkin", "Lermontov", "Yesenin", "Mayakovsky"], correct: 0 },
+        { category: "Literature", question: "What genre is 'Eugene Onegin'?", options: ["Novel", "Poem", "Play", "Short story"], correct: 1 },
+        { category: "Music", question: "Who composed 'The Nutcracker'?", options: ["Tchaikovsky", "Rimsky-Korsakov", "Borodin", "Mussorgsky"], correct: 0 },
+        { category: "Sports", question: "What is sambo?", options: ["A dance", "A martial art", "A food", "A game"], correct: 1 }
+    ],
+    medium: [
+        { category: "Geography", question: "Which Russian city is called the Northern Capital?", options: ["Moscow", "St. Petersburg", "Arkhangelsk", "Murmansk"], correct: 1 },
+        { category: "Geography", question: "What is the second largest city in Russia?", options: ["Novosibirsk", "St. Petersburg", "Yekaterinburg", "Kazan"], correct: 1 },
+        { category: "Landmarks", question: "What color are the domes of St. Basil's Cathedral?", options: ["Gold", "Colorful", "Blue", "Green"], correct: 1 },
+        { category: "Landmarks", question: "Which palace is in St. Petersburg?", options: ["Kremlin", "Winter Palace", "Grand Kremlin Palace", "Terem Palace"], correct: 1 },
+        { category: "Food", question: "What is okroshka?", options: ["Hot soup", "Cold soup", "Salad", "Dessert"], correct: 1 },
+        { category: "Food", question: "What is pirozhki?", options: ["Large pies", "Small stuffed buns", "Pancakes", "Cookies"], correct: 1 },
+        { category: "Culture", question: "What is Maslenitsa?", options: ["Winter festival", "Spring festival", "Summer festival", "Autumn festival"], correct: 0 },
+        { category: "Culture", question: "Who is Snegurochka?", options: ["Snow Queen", "Snow Maiden", "Ice Princess", "Winter Witch"], correct: 1 },
+        { category: "Geography", question: "Which city hosted the 2018 FIFA World Cup final?", options: ["St. Petersburg", "Moscow", "Sochi", "Kazan"], correct: 1 },
+        { category: "Geography", question: "What is the capital of Siberia?", options: ["Novosibirsk", "Omsk", "Krasnoyarsk", "Irkutsk"], correct: 0 },
+        { category: "Nature", question: "How old is Lake Baikal?", options: ["1 million years", "25 million years", "100 million years", "500 million years"], correct: 1 },
+        { category: "Nature", question: "What is the taiga?", options: ["Desert", "Boreal forest", "Steppe", "Tundra"], correct: 1 },
+        { category: "Literature", question: "Who wrote 'Crime and Punishment'?", options: ["Tolstoy", "Dostoevsky", "Turgenev", "Goncharov"], correct: 1 },
+        { category: "Literature", question: "Who wrote 'Anna Karenina'?", options: ["Dostoevsky", "Tolstoy", "Chekhov", "Kuprin"], correct: 1 },
+        { category: "Music", question: "Who composed 'The Firebird'?", options: ["Prokofiev", "Stravinsky", "Shostakovich", "Khachaturian"], correct: 1 },
+        { category: "Music", question: "Who wrote 'Rhapsody on a Theme of Paganini'?", options: ["Tchaikovsky", "Rachmaninoff", "Scriabin", "Glazunov"], correct: 1 },
+        { category: "Sports", question: "Which Russian chess player was World Champion?", options: ["Kasparov", "Karpov", "Both", "Neither"], correct: 2 },
+        { category: "Sports", question: "What is the KHL?", options: ["Football league", "Hockey league", "Basketball league", "Tennis tournament"], correct: 1 },
+        { category: "History", question: "Who was the last Tsar of Russia?", options: ["Alexander III", "Nicholas II", "Alexander II", "Nicholas I"], correct: 1 },
+        { category: "History", question: "What was the October Revolution?", options: ["1905 Revolution", "1917 Revolution", "1991 Coup", "Decembrist Revolt"], correct: 1 },
+        { category: "Science", question: "Who designed the first Soviet rocket?", options: ["Gagarin", "Korolev", "Tsiolkovsky", "Glushko"], correct: 1 },
+        { category: "Science", question: "What was the first artificial satellite?", options: ["Vostok", "Sputnik 1", "Luna", "Soyuz"], correct: 1 },
+        { category: "Art", question: "Who painted 'Barge Haulers on the Volga'?", options: ["Shishkin", "Repin", "Surikov", "Perov"], correct: 1 },
+        { category: "Art", question: "Who created 'Black Square'?", options: ["Kandinsky", "Malevich", "Chagall", "Lissitzky"], correct: 1 },
+        { category: "Geography", question: "Which strait separates Russia from the USA?", options: ["Cook Strait", "Bering Strait", "Davis Strait", "Torres Strait"], correct: 1 },
+        { category: "Geography", question: "What is Kamchatka famous for?", options: ["Deserts", "Volcanoes", "Glaciers", "Forests"], correct: 1 },
+        { category: "Food", question: "What is stroganoff?", options: ["Beef dish", "Fish dish", "Vegetable dish", "Dessert"], correct: 0 },
+        { category: "Food", question: "What is kasha?", options: ["Bread", "Porridge", "Soup", "Pie"], correct: 1 },
+        { category: "Culture", question: "What is the Russian Orthodox Christmas date?", options: ["December 25", "January 7", "January 1", "December 31"], correct: 1 },
+        { category: "Culture", question: "What is Ivan Kupala Day?", options: ["Spring holiday", "Summer holiday", "Autumn holiday", "Winter holiday"], correct: 1 },
+        { category: "Literature", question: "Who wrote 'The Master and Margarita'?", options: ["Pasternak", "Bulgakov", "Nabokov", "Solzhenitsyn"], correct: 1 },
+        { category: "Literature", question: "Who wrote 'Doctor Zhivago'?", options: ["Pasternak", "Sholokhov", "Bunin", "Tsvetaeva"], correct: 0 },
+        { category: "Music", question: "Who composed 'Pictures at an Exhibition'?", options: ["Mussorgsky", "Rimsky-Korsakov", "Borodin", "Balakirev"], correct: 0 },
+        { category: "Music", question: "Who founded the Moscow Conservatory?", options: ["Tchaikovsky", "Rubinstein", "Rachmaninoff", "Scriabin"], correct: 1 },
+        { category: "Sports", question: "Which Russian gymnast won multiple Olympic golds?", options: ["Khorkina", "Kabaeva", "Both", "Neither"], correct: 2 },
+        { category: "Sports", question: "What is the Russian national summer sport?", options: ["Football", "Bandy", "Ice Hockey", "Basketball"], correct: 0 },
+        { category: "History", question: "Who initiated Perestroika?", options: ["Brezhnev", "Gorbachev", "Yeltsin", "Andropov"], correct: 1 },
+        { category: "History", question: "What was the Cold War?", options: ["Winter war", "US-Soviet rivalry", "Trade war", "Sports competition"], correct: 1 },
+        { category: "Science", question: "Who won Nobel Prize for physics in 2010?", options: ["Geim and Novoselov", "Kapitsa", "Tamm", "Frank"], correct: 0 },
+        { category: "Science", question: "What is the Mir?", options: ["Peace", "Space station", "Rocket", "Satellite"], correct: 1 },
+        { category: "Art", question: "Who painted 'The Ninth Wave'?", options: ["Aivazovsky", "Repin", "Levitan", "Vasnetsov"], correct: 0 },
+        { category: "Art", question: "What is Khokhloma?", options: ["Wood painting", "Pottery", "Embroidery", "Lace"], correct: 0 },
+        { category: "Geography", question: "Which river flows through Moscow?", options: ["Volga", "Neva", "Moskva", "Oka"], correct: 2 },
+        { category: "Geography", question: "What is the Trans-Siberian Railway?", options: ["City metro", "Train route", "Bus line", "Flight path"], correct: 1 },
+        { category: "Food", question: "What is varenye?", options: ["Jam", "Honey", "Syrup", "Sauce"], correct: 0 },
+        { category: "Food", question: "What is tvorog?", options: ["Hard cheese", "Cottage cheese", "Butter", "Yogurt"], correct: 1 },
+        { category: "Culture", question: "What is the Russian name for Easter?", options: ["Rozhdestvo", "Paskha", "Troitsa", "Kreshchenie"], correct: 1 },
+        { category: "Culture", question: "Who is Baba Yaga?", options: ["Good fairy", "Witch", "Princess", "Queen"], correct: 1 },
+        { category: "Literature", question: "Who wrote 'The Cherry Orchard'?", options: ["Gorky", "Chekhov", "Ostrovsky", "Turgenev"], correct: 1 },
+        { category: "Music", question: "Who composed Symphony No. 7 'Leningrad'?", options: ["Prokofiev", "Shostakovich", "Khachaturian", "Sviridov"], correct: 1 }
+    ],
+    hard: [
+        { category: "Geography", question: "What is the exact area of Russia?", options: ["15.2 million km²", "17.1 million km²", "19.3 million km²", "21.5 million km²"], correct: 1 },
+        { category: "Geography", question: "How many time zones does Russia have?", options: ["9", "10", "11", "12"], correct: 2 },
+        { category: "Landmarks", question: "In which year was the Moscow Kremlin founded?", options: ["1147", "1329", "1485", "1703"], correct: 0 },
+        { category: "Landmarks", question: "What is the height of the Ostankino Tower?", options: ["456m", "540m", "612m", "680m"], correct: 1 },
+        { category: "Food", question: "What is the main ingredient in traditional ukha?", options: ["Beef", "Fish", "Chicken", "Mushrooms"], correct: 1 },
+        { category: "Food", question: "What region is famous for Tula gingerbread?", options: ["Moscow", "Tula", "Yaroslavl", "Vladimir"], correct: 1 },
+        { category: "Culture", question: "When was the Julian calendar replaced in Russia?", options: ["1917", "1918", "1920", "1922"], correct: 1 },
+        { category: "Culture", question: "What is the Old New Year date?", options: ["January 7", "January 14", "January 19", "January 25"], correct: 1 },
+        { category: "Geography", question: "Which is the easternmost point of Russia?", options: ["Cape Chelyuskin", "Big Diomede Island", "Cape Dezhnev", "Kamchatka"], correct: 2 },
+        { category: "Geography", question: "What is the population of Moscow (approx)?", options: ["8 million", "10 million", "12 million", "15 million"], correct: 2 },
+        { category: "Nature", question: "How many species live in Lake Baikal?", options: ["1,000", "2,500", "5,000", "10,000"], correct: 1 },
+        { category: "Nature", question: "What percentage of Russia is forested?", options: ["25%", "35%", "45%", "55%"], correct: 2 },
+        { category: "Literature", question: "In which year was 'War and Peace' published?", options: ["1865-1869", "1870-1875", "1860-1864", "1875-1880"], correct: 0 },
+        { category: "Literature", question: "Who wrote 'The Idiot'?", options: ["Tolstoy", "Dostoevsky", "Turgenev", "Leskov"], correct: 1 },
+        { category: "Music", question: "Who composed 'Alexander Nevsky' cantata?", options: ["Tchaikovsky", "Prokofiev", "Shostakovich", "Stravinsky"], correct: 1 },
+        { category: "Music", question: "What year was Rachmaninoff born?", options: ["1863", "1873", "1883", "1893"], correct: 1 },
+        { category: "Sports", question: "Who was the first Russian F1 driver?", options: ["Petrov", "Kvyat", "Mazepin", "Aleshin"], correct: 0 },
+        { category: "Sports", question: "How many Olympic golds did Soviet USSR win?", options: ["395", "440", "473", "512"], correct: 2 },
+        { category: "History", question: "In which year was the Russian Empire proclaimed?", options: ["1698", "1721", "1725", "1730"], correct: 1 },
+        { category: "History", question: "Who was the first Prime Minister of Russia?", options: ["Chernomyrdin", "Gaidar", "Stepashin", "Primakov"], correct: 1 },
+        { category: "Science", question: "What year did Tsiolkovsky publish his rocket equation?", options: ["1893", "1903", "1913", "1923"], correct: 1 },
+        { category: "Science", question: "Who discovered the Cherenkov effect?", options: ["Tamm", "Frank", "Cherenkov", "All three"], correct: 3 },
+        { category: "Art", question: "In which year was 'Black Square' painted?", options: ["1910", "1913", "1915", "1918"], correct: 2 },
+        { category: "Art", question: "Who founded the Wanderers (Peredvizhniki)?", options: ["Repin", "Kramskoy", "Shishkin", "Multiple artists"], correct: 3 },
+        { category: "Geography", question: "What is the deepest point of Lake Baikal?", options: ["1,485m", "1,642m", "1,785m", "1,920m"], correct: 1 },
+        { category: "Geography", question: "Which federal subject is the largest by area?", options: ["Moscow", "Sakha Republic", "Krasnoyarsk Krai", "Kamchatka"], correct: 1 },
+        { category: "Food", question: "What is the traditional Tatar dish?", options: ["Pelmeni", "Echpochmak", "Blini", "Okroshka"], correct: 1 },
+        { category: "Food", question: "What is sbiten?", options: ["Tea", "Hot honey drink", "Kvass", "Wine"], correct: 1 },
+        { category: "Culture", question: "When was the Russian Orthodox Church established?", options: ["988", "1054", "1147", "1237"], correct: 0 },
+        { category: "Culture", question: "What is the Dom-2?", options: ["TV show", "Building", "Museum", "Theatre"], correct: 0 },
+        { category: "Literature", question: "Who wrote 'The Gulag Archipelago'?", options: ["Solzhenitsyn", "Shalamov", "Grossman", "Akhmatova"], correct: 0 },
+        { category: "Literature", question: "What year was Nabokov's 'Lolita' published?", options: ["1953", "1955", "1958", "1960"], correct: 1 },
+        { category: "Music", question: "Who composed 'The Rite of Spring'?", options: ["Prokofiev", "Stravinsky", "Shostakovich", "Scriabin"], correct: 1 },
+        { category: "Music", question: "What is the Mussorgsky's real first name?", options: ["Modest", "Mikhail", "Maxim", "Mark"], correct: 0 },
+        { category: "Sports", question: "Who coached the Soviet hockey team in 1972 Summit Series?", options: ["Tikhonov", "Tarasov", "Chernyshev", "Kuchevsky"], correct: 1 },
+        { category: "Sports", question: "What year did Russia host the FIFA World Cup?", options: ["2016", "2018", "2020", "2022"], correct: 1 },
+        { category: "History", question: "Who signed the Belavezha Accords?", options: ["Yeltsin, Kravchuk, Shushkevich", "Gorbachev, Yeltsin, Nazarbayev", "Putin, Medvedev, Zubkov", "Brezhnev, Andropov, Chernenko"], correct: 0 },
+        { category: "History", question: "What was the Decembrist Revolt year?", options: ["1820", "1825", "1830", "1835"], correct: 1 },
+        { category: "Science", question: "Who developed the first Soviet nuclear bomb?", options: ["Kurchatov", "Sakharov", "Khariton", "All of them"], correct: 3 },
+        { category: "Science", question: "What was the Vostok 1 launch date?", options: ["April 12, 1961", "May 5, 1961", "March 23, 1961", "June 16, 1963"], correct: 0 },
+        { category: "Art", question: "Who painted 'Alyonushka'?", options: ["Vasnetsov", "Repin", "Levitan", "Serov"], correct: 0 },
+        { category: "Art", question: "What is the Tretyakov Gallery famous for?", options: ["Modern art", "Russian art", "Foreign art", "Sculpture"], correct: 1 },
+        { category: "Geography", question: "Which river is the Lena?", options: ["European Russia", "Siberia", "Far East", "Caucasus"], correct: 1 },
+        { category: "Geography", question: "What is the highest peak in Russia?", options: ["Belukha", "Elbrus", "Klyuchevskaya", "Dykh-Tau"], correct: 1 },
+        { category: "Food", question: "What is the main ingredient in plov?", options: ["Wheat", "Rice", "Barley", "Buckwheat"], correct: 1 },
+        { category: "Food", question: "What is ryazhenka?", options: ["Milk", "Fermented baked milk", "Cheese", "Butter"], correct: 1 },
+        { category: "Culture", question: "Who composed the current Russian anthem music?", options: ["Alexandrov", "Glinka", "Tchaikovsky", "Prokofiev"], correct: 0 },
+        { category: "Culture", question: "What is the Day of Unity date?", options: ["November 4", "November 7", "December 12", "June 12"], correct: 0 },
+        { category: "Literature", question: "Who wrote 'The Bronze Horseman'?", options: ["Pushkin", "Lermontov", "Nekrasov", "Tyutchev"], correct: 0 },
+        { category: "Music", question: "Who founded the Kirov Ballet?", options: ["Petipa", "Fokine", "Balanchine", "Nijinsky"], correct: 0 }
+    ]
+};
+
+// State
+let currentLevel = null;
+let currentQuestion = 0;
+let userAnswers = [];
+let score = 0;
+let questions = [];
+let answered = [];
+
+// Initialize
+function init() {
+    userAnswers = new Array(50).fill(null);
+    answered = new Array(50).fill(false);
+    currentQuestion = 0;
+    score = 0;
+}
+
+// Show screen
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(function(s) {
+        s.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+}
+
+// Select level
+function selectLevel(level) {
+    currentLevel = level;
+    questions = quizData[level];
+    init();
+    document.getElementById('progressContainer').style.display = 'block';
+    showScreen('quizScreen');
+    loadQuestion();
+    updateProgress();
+}
+
+// Load question
+function loadQuestion() {
+    var q = questions[currentQuestion];
+    
+    document.getElementById('levelBadge').textContent = currentLevel;
+    document.getElementById('categoryBadge').textContent = q.category;
+    document.getElementById('questionNumber').textContent = 'Question ' + (currentQuestion + 1) + '/50';
+    document.getElementById('questionText').textContent = q.question;
+    
+    // Hide feedback message
+    document.getElementById('feedbackMessage').classList.add('hidden');
+    
+    var imgContainer = document.getElementById('imageContainer');
+    imgContainer.classList.remove('visible');
+    imgContainer.style.display = 'none';
+    
+    var container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+    
+    for (var i = 0; i < q.options.length; i++) {
+        var btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = q.options[i];
+        btn.onclick = (function(idx) {
+            return function() { selectAnswer(idx); };
+        })(i);
+        
+        // Show saved answer
+        if (userAnswers[currentQuestion] === i) {
+            btn.classList.add('selected');
+        }
+        
+        // Show correct/incorrect if already answered
+        if (answered[currentQuestion]) {
+            if (i === q.correct) {
+                btn.classList.add('correct');
+            } else if (userAnswers[currentQuestion] === i && i !== q.correct) {
+                btn.classList.add('incorrect');
+            }
+        }
+        
+        container.appendChild(btn);
+    }
+    
+    // Show feedback if already answered
+    if (answered[currentQuestion]) {
+        var feedbackEl = document.getElementById('feedbackMessage');
+        if (userAnswers[currentQuestion] === q.correct) {
+            feedbackEl.textContent = '✅ Correct! Well done!';
+            feedbackEl.className = 'feedback-message';
+        } else {
+            feedbackEl.textContent = '❌ Incorrect. The correct answer is: ' + q.options[q.correct];
+            feedbackEl.className = 'feedback-message incorrect';
+        }
+        feedbackEl.classList.remove('hidden');
+    }
+    
+    updateNavigation();
+}
+
+// Select answer
+function selectAnswer(index) {
+    // Prevent changing answer if already answered
+    if (answered[currentQuestion]) return;
+    
+    userAnswers[currentQuestion] = index;
+    answered[currentQuestion] = true;
+    
+    var buttons = document.querySelectorAll('.option-btn');
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('selected');
+        
+        // Highlight correct answer in green
+        if (i === questions[currentQuestion].correct) {
+            buttons[i].classList.add('correct');
+        }
+        
+        // Mark incorrect answer in red
+        if (i === index && i !== questions[currentQuestion].correct) {
+            buttons[i].classList.add('incorrect');
+        }
+    }
+    
+    // Show feedback message
+    var feedbackEl = document.getElementById('feedbackMessage');
+    if (index === questions[currentQuestion].correct) {
+        feedbackEl.textContent = '✅ Correct! Well done!';
+        feedbackEl.className = 'feedback-message';
+    } else {
+        feedbackEl.textContent = '❌ Incorrect. The correct answer is: ' + questions[currentQuestion].options[questions[currentQuestion].correct];
+        feedbackEl.className = 'feedback-message incorrect';
+    }
+    feedbackEl.classList.remove('hidden');
+    
+    // Auto advance after delay
+    setTimeout(function() {
+        if (currentQuestion < questions.length - 1) {
+            nextQuestion();
+        }
+    }, 1200);
+}
+
+// Next question
+function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+        updateProgress();
+    } else {
+        finishQuiz();
+    }
+}
+
+// Previous question
+function previousQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+        updateProgress();
+    }
+}
+
+// Update progress
+function updateProgress() {
+    var pct = ((currentQuestion + 1) / questions.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = 'Question ' + (currentQuestion + 1) + ' of 50';
+}
+
+// Update navigation
+function updateNavigation() {
+    document.getElementById('prevBtn').disabled = (currentQuestion === 0);
+    
+    var nextBtn = document.getElementById('nextBtn');
+    if (currentQuestion === questions.length - 1) {
+        nextBtn.textContent = '✓ Submit';
+    } else {
+        nextBtn.textContent = 'Next →';
+    }
+}
+
+// Finish quiz
+function finishQuiz() {
+    score = 0;
+    for (var i = 0; i < questions.length; i++) {
+        if (userAnswers[i] === questions[i].correct) {
+            score++;
+        }
+    }
+    
+    var incorrect = questions.length - score;
+    var pct = Math.round((score / questions.length) * 100);
+    
+    document.getElementById('finalScore').textContent = score + '/50';
+    document.getElementById('correctCount').textContent = score;
+    document.getElementById('incorrectCount').textContent = incorrect;
+    document.getElementById('percentage').textContent = pct + '%';
+    
+    var feedback = '';
+    if (pct >= 90) {
+        feedback = '🌟 Outstanding! You are a true Russia expert!';
+        createConfetti();
+    } else if (pct >= 70) {
+        feedback = '👍 Great job! Excellent knowledge of Russian culture.';
+    } else if (pct >= 50) {
+        feedback = '📚 Good effort! Keep studying to improve your score.';
+    } else {
+        feedback = '💪 Keep practicing! Review the material and try again.';
+    }
+    document.getElementById('feedbackText').textContent = feedback;
+    
+    var reviewHtml = '<h3>📋 Review Your Answers:</h3>';
+    for (var i = 0; i < questions.length; i++) {
+        var q = questions[i];
+        var ua = userAnswers[i];
+        var isCorrect = (ua === q.correct);
+        reviewHtml += '<div class="review-item ' + (isCorrect ? 'correct' : 'incorrect') + '">';
+        reviewHtml += '<div class="review-question">' + (i+1) + '. ' + q.question + '</div>';
+        reviewHtml += '<div class="review-answer"><strong>Your answer:</strong> ' + (ua !== null ? q.options[ua] : 'Not answered');
+        if (isCorrect) {
+            reviewHtml += ' <span class="correct-answer">✓ Correct!</span>';
+        } else {
+            reviewHtml += '<br><span class="correct-answer"><strong>Correct answer:</strong> ' + q.options[q.correct] + '</span>';
+        }
+        reviewHtml += '</div></div>';
+    }
+    document.getElementById('reviewSection').innerHTML = reviewHtml;
+    
+    showScreen('resultScreen');
+}
+
+// Go home
+function goHome() {
+    currentLevel = null;
+    document.getElementById('progressContainer').style.display = 'none';
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressText').textContent = 'Question 1 of 50';
+    document.getElementById('celebration').innerHTML = '';
+    showScreen('startScreen');
+}
+
+// Restart quiz
+function restartQuiz() {
+    if (currentLevel) {
+        init();
+        showScreen('quizScreen');
+        loadQuestion();
+        updateProgress();
+    }
+}
+
+// Change level
+function changeLevel() {
+    currentLevel = null;
+    document.getElementById('progressContainer').style.display = 'none';
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressText').textContent = 'Question 1 of 50';
+    showScreen('startScreen');
+}
+
+// Create confetti
+function createConfetti() {
+    var colors = ['#c41e3a', '#ffd700', '#0039a6', '#ffffff', '#4caf50'];
+    var cel = document.getElementById('celebration');
+    for (var i = 0; i < 80; i++) {
+        (function(delay) {
+            setTimeout(function() {
+                var c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + '%';
+                c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+                cel.appendChild(c);
+                setTimeout(function() { c.remove(); }, 6000);
+            }, delay);
+        })(i * 35);
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('quizScreen').classList.contains('active')) return;
+    
+    if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        nextQuestion();
+    } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        previousQuestion();
+    } else if (e.key >= '1' && e.key <= '4') {
+        var idx = parseInt(e.key) - 1;
+        var q = questions[currentQuestion];
+        if (q && idx < q.options.length && !answered[currentQuestion]) {
+            e.preventDefault();
+            selectAnswer(idx);
+        }
+    }
+});
+
+// Touch swipe support
+var tsX, teX;
+document.addEventListener('touchstart', function(e) {
+    tsX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.addEventListener('touchend', function(e) {
+    if (!document.getElementById('quizScreen').classList.contains('active')) return;
+    teX = e.changedTouches[0].screenX;
+    if (tsX - teX > 40) nextQuestion();
+    else if (teX - tsX > 40) previousQuestion();
+}, {passive: true});
+
+// Button click feedback
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('button').forEach(function(btn) {
+        btn.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.98)';
+        }, {passive: true});
+        btn.addEventListener('touchend', function() {
+            this.style.transform = '';
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+
